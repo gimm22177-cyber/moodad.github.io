@@ -1,0 +1,132 @@
+name: Verify Mood AD service guide design and website service
+on:
+  push:
+    branches: [test/service-guide-refinement-20261227]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare backup and browser
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/moodad-seo-before" 2aac5d8d2136dc658fc38ffa48202d152b8e8be5
+          npm install --prefix "$RUNNER_TEMP/moodad-seo-test" --no-audit --no-fund playwright@1.51.1
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/moodad-seo-test/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+      - name: Compare SEO data and browser rendering without external network requests
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/moodad-seo-test/node_modules"
+          export CHROME_PATH="$(command -v google-chrome || true)"
+          node <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          const original=path.join(process.env.RUNNER_TEMP,'moodad-seo-before'),candidate=process.cwd();
+          const types={'.html':'text/html; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
+          const server=http.createServer((req,res)=>{
+            try {
+              const u=new URL(req.url,'http://localhost'),parts=decodeURIComponent(u.pathname).split('/').filter(Boolean);
+              const dir=parts.shift()==='before'?original:candidate;
+              const f=path.resolve(dir,...parts);
+              if(!f.startsWith(dir+path.sep)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return;}
+              res.setHeader('Content-Type',types[path.extname(f).toLowerCase()]||'application/octet-stream');res.end(fs.readFileSync(f));
+            } catch{res.writeHead(404);res.end();}
+          });
+          const files=['index.html'];
+          const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(m=>m[0]).filter(x=>!/^<script[^>]*application\/ld\+json/i.test(x));
+          const forms=s=>[...s.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(m=>m[0]);
+          const verification=s=>[...s.matchAll(/<meta\b[^>]*(?:verification|msvalidate)[^>]*>/gi)].map(m=>m[0]);
+          const canonical=s=>s.match(/<link\b[^>]*rel="canonical"[^>]*>/i)?.[0];
+          const keyframes=s=>(s.match(/@keyframes\b/g)||[]).length;
+          for(const file of files){
+            const a=fs.readFileSync(path.join(original,file),'utf8'),b=fs.readFileSync(path.join(candidate,file),'utf8');
+            assert.deepEqual(scripts(a),scripts(b));assert.deepEqual(forms(a),forms(b));assert.deepEqual(verification(a),verification(b));assert.equal(canonical(a),canonical(b));assert.equal(keyframes(a),keyframes(b));
+            assert(!/seo-hidden-title|seo-hidden-text|moodad-hidden-seo-text/.test(b));
+            console.log('STATIC_PRESERVED',file,JSON.stringify({scripts:scripts(b).length,forms:forms(b).length,animationDefinitions:keyframes(b),canonical:true,verification:true}));
+          }
+          assert.equal(fs.readFileSync(path.join(original,'service-only.html'),'utf8'),fs.readFileSync(path.join(candidate,'service-only.html'),'utf8'));
+          assert.equal(fs.readFileSync(path.join(original,'sitemap.xml'),'utf8'),fs.readFileSync(path.join(candidate,'sitemap.xml'),'utf8'));
+          assert.equal(fs.readFileSync(path.join(original,'robots.txt'),'utf8'),fs.readFileSync(path.join(candidate,'robots.txt'),'utf8'));
+          (async()=>{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            const origin='http://127.0.0.1:'+server.address().port;
+            const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']});
+            fs.mkdirSync('seo-screenshots',{recursive:true});
+            try{
+              for(const size of [{width:1440,height:1000},{width:1024,height:900},{width:820,height:1100},{width:390,height:844},{width:320,height:850}]){
+                const ctx=await browser.newContext({viewport:size});
+                await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+                for(const file of files){
+                  const inspected=[];
+                  for(const version of ['before','after']){
+                    const page=await ctx.newPage();const errors=[];
+                    page.on('pageerror',e=>errors.push(e.message));
+                    await page.addInitScript(()=>{let seed=42;Math.random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};});
+                    await page.goto(origin+'/'+version+'/'+file,{waitUntil:'domcontentloaded'});
+                    await page.waitForTimeout(1500);
+                    const result=await page.evaluate(()=>{
+                      const dims=sel=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top+scrollY),font:getComputedStyle(e).fontSize}};
+                      const graph=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+                      return {title:document.title,width:document.documentElement.scrollWidth,forms:document.querySelectorAll('form').length,hero:dims('.hero'),heroTitle:dims('.hero-title'),heroMain:dims('.hero-main-title'),benefit:dims('#contact-benefits-head'),services:dims('.services-section'),images:document.querySelectorAll('img').length,guide:dims('.moodad-service-guide'),schemas:graph['@graph']||[graph]};
+                    });
+                    console.log('LAYOUT',size.width,file,version,JSON.stringify({title:result.title,width:result.width,forms:result.forms,hero:result.hero,heroTitle:result.heroTitle,benefit:result.benefit,services:result.services,images:result.images,guide:result.guide,pageErrors:errors.length}));
+                    await page.screenshot({path:'seo-screenshots/'+size.width+'-'+file+'-'+version+'-top.png',animations:'disabled'});
+                    inspected.push({page,result,errors});
+                  }
+                  const [before,after]=inspected;const a=before.result,b=after.result;
+                  assert.equal(a.title,b.title);assert.equal(a.forms,b.forms);assert.equal(a.images,b.images);assert(b.width<=Math.max(a.width,size.width)+2,'horizontal overflow');
+                  assert(after.errors.length<=before.errors.length,'new page errors');
+                  if(file==='index.html'){
+                    // Existing main-page layout keeps its position; only an information guide is added below all existing content.
+                    for(const key of ['hero','benefit','services'])if(a[key]&&b[key]){
+                      assert(Math.abs(a[key].width-b[key].width)<=2,key+' width changed');
+                      assert(Math.abs(a[key].top-b[key].top)<=8,key+' top changed');
+                    }
+                    const biz=b.schemas.find(n=>n['@type']==='LocalBusiness');
+                    const sv=b.schemas.filter(n=>n['@type']==='Service');
+                    assert(biz&&biz.address&&biz.telephone&&biz.sameAs.includes('https://map.naver.com/p/entry/place/2008291299'));
+                    assert(biz.description.includes('네이버·당근 마케팅 전문'));assert(!biz.description.includes('공식 광고대행사'));
+                    assert.equal(sv.length,14);assert.equal(biz.hasOfferCatalog.itemListElement.length,14);assert(sv.some(n=>n.name==='홈페이지 제작 및 AI 검색 최적화(SEO·GEO)'));
+                    assert(sv.every(s=>s.provider['@id']===biz['@id']));
+                    assert(await after.page.evaluate(nodes=>nodes.every(n=>{const el=document.getElementById(n['@id'].split('#')[1]);return el&&el.textContent.includes(n.name)&&el.textContent.includes(n.description);}),sv),'structured service absent from readable HTML');
+                    console.log('SCHEMA',size.width,JSON.stringify({type:biz['@type'],services:sv.length,offers:biz.hasOfferCatalog.itemListElement.length,profiles:biz.sameAs.length,providerLinks:true}));
+                  }else{
+                    assert.equal(a.heroTitle.font,b.heroTitle.font);
+                    assert(await after.page.locator('h1.moodad-case-heading').isVisible());
+                  }
+                  const guide=after.page.locator('.moodad-service-guide');
+                  assert(await guide.isVisible());await guide.scrollIntoViewIfNeeded();
+                  const details=guide.locator('details');
+                  const count=await details.count();assert.equal(count,6);
+                  assert(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+                  assert(await guide.locator('details, .moodad-guide-links a').evaluateAll(els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)));
+                  console.log('GUIDE_GRID',size.width,await guide.locator('.moodad-guide-inner').evaluate(el=>getComputedStyle(el).gridTemplateColumns));
+                  if([1440,390].includes(size.width)) await guide.screenshot({path:'seo-screenshots/'+size.width+'-guide-closed.png',animations:'disabled'});
+                  for(let i=0;i<count;i++){
+                    const d=details.nth(i);await d.locator('summary').click();
+                    assert(await d.evaluate(el=>el.open));assert(await d.locator('.moodad-guide-answer').isVisible());
+                    assert(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+                    if(i===3&&[1440,390].includes(size.width))await guide.screenshot({path:'seo-screenshots/'+size.width+'-guide-website-open.png',animations:'disabled'});
+                    await d.locator('summary').press('Space');assert(!(await d.evaluate(el=>el.open)));
+                  }
+                  console.log('GUIDE',size.width,file,JSON.stringify({visible:true,accordionCount:count,allOpenedAndClosed:true,formSubmission:false}));
+                  await Promise.all(inspected.map(x=>x.page.close()));
+                }
+                await ctx.close();
+              }
+            }finally{await browser.close();server.close();}
+          })().catch(e=>{console.error(e);server.close();process.exit(1)});
+          JS
+      - name: Save snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moodad-service-guide-design
+          path: seo-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
