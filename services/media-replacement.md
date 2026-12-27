@@ -18,5 +18,5 @@
 | review-editorial.webp | 체험단 |
 | reporter.webp | 기자단·SNS 기획 |
 
-공통 CSS와 JS는 assets/service.css 및 service.js에 있습니다. 
+공통 CSS와 JS는 assets/service-art-20261227.css 및 service-art-20261227.js에 있습니다. 
 기존 URL, 페이지별 제목·설명, canonical, 구조화 데이터, 상담 연결은 유지했습니다.
