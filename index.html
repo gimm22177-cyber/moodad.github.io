@@ -8875,8 +8875,8 @@ inset -2px -2px 4px rgba(74,85,98,.24) !important;
     </div>
 
     <div class="moodad-result-road-image-stage" aria-hidden="true">
-      <img class="moodad-result-road-img-pc" src="길pc.webp" alt="무드애드 온라인 마케팅 진행 흐름을 시각적으로 표현한 PC용 장식 이미지" loading="eager" decoding="async">
-      <img class="moodad-result-road-img-mobile" src="길모바.webp" alt="무드애드 온라인 마케팅 진행 흐름을 시각적으로 표현한 모바일용 장식 이미지" loading="eager" decoding="async">
+      <img class="moodad-result-road-img-pc" src="길pc.png" alt="무드애드 온라인 마케팅 진행 흐름을 시각적으로 표현한 PC용 장식 이미지" loading="eager" decoding="async">
+      <img class="moodad-result-road-img-mobile" src="길모바.png" alt="무드애드 온라인 마케팅 진행 흐름을 시각적으로 표현한 모바일용 장식 이미지" loading="eager" decoding="async">
     </div>
   </div>
 </section>
@@ -16135,73 +16135,80 @@ animation-play-state: paused !important;
 
 <!-- ===== MOODAD MOBILE ONLY: 서비스 → 로드맵 자연 곡선 연결 최종 수정 / PC 미수정 ===== -->
 <style id="moodad-mobile-service-roadmap-curve-real-final-20260503">
-@media (max-width: 820px) {
-:root {
---moodad-curve-upper: #edf6ff;
---moodad-curve-lower: #f8fbff;
-}
-/* 기존 모바일 여백 패치가 과하게 벌어지는 부분을 모바일에서만 정리 */
-#services.services-section {
-padding-bottom: 96px !important;
-margin-bottom: 0 !important;
-background:
-radial-gradient(circle at 18% 12%, rgba(24,168,241,.08), transparent 24%),
-radial-gradient(circle at 86% 20%, rgba(24,168,241,.06), transparent 26%),
-linear-gradient(180deg, #f4f9ff 0%, var(--moodad-curve-upper) 100%) !important;
-overflow: hidden !important;
-}
-/* 로드맵 섹션은 아래 배경색 역할 */
-#process.process-section {
-position: relative !important;
-margin-top: 0 !important;
-padding-top: 118px !important;
-background:
-radial-gradient(circle at 50% 14%, rgba(24,168,241,.07), transparent 28%),
-linear-gradient(180deg, var(--moodad-curve-lower) 0%, #f3f8ff 100%) !important;
-overflow: hidden !important;
-isolation: isolate !important;
-}
-/* 기존 점무늬는 아주 약하게 뒤로만 */
-#process.process-section::before {
-z-index: 1 !important;
-opacity: .18 !important;
-pointer-events: none !important;
-}
-/* 핵심: 양쪽은 아래 배경, 가운데 곡선은 위 섹션 색 */
-#process.process-section::after {
-content: "" !important;
-position: absolute !important;
-left: 50% !important;
-top: -118px !important;
-width: 168% !important;
-height: 206px !important;
-transform: translateX(-50%) !important;
-background:
-radial-gradient(circle at 50% 82%, rgba(24,168,241,.045), transparent 35%),
-var(--moodad-curve-upper) !important;
-border-bottom-left-radius: 50% 100% !important;
-border-bottom-right-radius: 50% 100% !important;
-box-shadow: 0 28px 48px rgba(79,142,205,.055) !important;
-z-index: 2 !important;
-pointer-events: none !important;
-}
-#process.process-section > .container {
-position: relative !important;
-z-index: 3 !important;
-}
-/* 로드맵 제목이 곡선과 붙어 보이지 않도록 모바일에서만 기존 디자인 유지한 채 위치만 안정화 */
-#process.process-section .section-head {
-margin-top: 0 !important;
-margin-bottom: 24px !important;
-position: relative !important;
-z-index: 4 !important;
-}
-/* 버튼~후기 구간 패치가 서비스→로드맵 곡선에 간섭하지 않도록 안전 정리 */
-.moodad-process-blog-button-below {
-background: #f3f8ff !important;
-background-color: #f3f8ff !important;
-}
-}
+  @media (max-width: 820px) {
+    :root {
+      --moodad-curve-upper: #edf6ff;
+      --moodad-curve-lower: #f8fbff;
+    }
+
+    /* 기존 모바일 여백 패치가 과하게 벌어지는 부분을 모바일에서만 정리 */
+    #services.services-section {
+      padding-bottom: 96px !important;
+      margin-bottom: 0 !important;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(24,168,241,.08), transparent 24%),
+        radial-gradient(circle at 86% 20%, rgba(24,168,241,.06), transparent 26%),
+        linear-gradient(180deg, #f4f9ff 0%, var(--moodad-curve-upper) 100%) !important;
+      overflow: hidden !important;
+    }
+
+    /* 로드맵 섹션은 아래 배경색 역할 */
+    #process.process-section {
+      position: relative !important;
+      margin-top: 0 !important;
+      padding-top: 118px !important;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(24,168,241,.07), transparent 28%),
+        linear-gradient(180deg, var(--moodad-curve-lower) 0%, #f3f8ff 100%) !important;
+      overflow: hidden !important;
+      isolation: isolate !important;
+    }
+
+    /* 기존 점무늬는 아주 약하게 뒤로만 */
+    #process.process-section::before {
+      z-index: 1 !important;
+      opacity: .18 !important;
+      pointer-events: none !important;
+    }
+
+    /* 핵심: 양쪽은 아래 배경, 가운데 곡선은 위 섹션 색 */
+    #process.process-section::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 50% !important;
+      top: -118px !important;
+      width: 168% !important;
+      height: 206px !important;
+      transform: translateX(-50%) !important;
+      background:
+        radial-gradient(circle at 50% 82%, rgba(24,168,241,.045), transparent 35%),
+        var(--moodad-curve-upper) !important;
+      border-bottom-left-radius: 50% 100% !important;
+      border-bottom-right-radius: 50% 100% !important;
+      box-shadow: 0 28px 48px rgba(79,142,205,.055) !important;
+      z-index: 2 !important;
+      pointer-events: none !important;
+    }
+
+    #process.process-section > .container {
+      position: relative !important;
+      z-index: 3 !important;
+    }
+
+    /* 로드맵 제목이 곡선과 붙어 보이지 않도록 모바일에서만 기존 디자인 유지한 채 위치만 안정화 */
+    #process.process-section .section-head {
+      margin-top: 0 !important;
+      margin-bottom: 24px !important;
+      position: relative !important;
+      z-index: 4 !important;
+    }
+
+    /* 버튼~후기 구간 패치가 서비스→로드맵 곡선에 간섭하지 않도록 안전 정리 */
+    .moodad-process-blog-button-below {
+      background: #f3f8ff !important;
+      background-color: #f3f8ff !important;
+    }
+  }
 </style>
 <!-- ===== /MOODAD MOBILE ONLY: 서비스 → 로드맵 자연 곡선 연결 최종 수정 / PC 미수정 ===== -->
 
