@@ -9145,7 +9145,7 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
       "url": "https://moodad.kr/",
       "logo": "https://moodad.kr/%EB%AC%B4%EB%93%9C%EC%95%A0%EB%93%9C%EB%A1%9C%EA%B3%A0.jpg",
       "image": "https://moodad.kr/moodad-og-image.png",
-      "description": "무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다. 전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅과 전문 홈페이지 제작을 제공합니다.",
+      "description": "무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다. 전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅과 전문 홈페이지 제작까지 제공합니다.",
       "telephone": "+82-10-5148-2579",
       "email": "lloooll99@naver.com",
       "address": {
@@ -9531,122 +9531,122 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
 
 <style id="moodad-service-guide-style">
   .moodad-service-guide {
-    --guide-ink: #142238; --guide-muted: #506073; --guide-accent: #0e79b1;
-    --guide-line: #dce5ed; --guide-paper: #fff;
-    width: 100%; box-sizing: border-box; padding: clamp(52px, 8vw, 104px) 24px;
-    background: radial-gradient(ellipse at 9% 0%, #e9f5fb 0%, transparent 49%), linear-gradient(145deg, #f7fafc 5%, #f4f6f9 100%);
-    border-top: 1px solid #e6edf3; color: var(--guide-ink); font-family: inherit;
+    --guide-ink: #f1f1ed; --guide-muted: #c0c3c6; --guide-accent: #a2cce1;
+    --guide-line: #51565b;
+    width: 100%; box-sizing: border-box; padding: clamp(56px, 7vw, 94px) 26px;
+    background: #272b30; color: var(--guide-ink); font-family: inherit;
     line-height: 1.65; text-align: left; word-break: keep-all; overflow-wrap: anywhere;
     scroll-margin-top: 85px;
   }
   .moodad-service-guide .moodad-guide-inner {
-    display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr); align-items: start;
+    display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.44fr);
     grid-template-areas: "intro questions" "links questions"; grid-template-rows: auto 1fr;
-    gap: 24px clamp(32px, 5vw, 68px); max-width: 1100px; margin: 0 auto;
+    align-items: start; gap: 28px clamp(36px, 6vw, 86px);
+    max-width: 1120px; margin: 0 auto;
   }
-  .moodad-service-guide .moodad-guide-intro { grid-area: intro; padding: 9px 0 0; min-width: 0; }
-  .moodad-service-guide .moodad-guide-intro::before {
-    content: ""; display: block; width: 38px; height: 4px; margin: 0 0 21px;
-    border-radius: 3px; background: #18a8f1;
-  }
+  .moodad-service-guide .moodad-guide-intro { grid-area: intro; min-width: 0; padding-top: 1px; }
   .moodad-service-guide h2 {
-    margin: 0 0 18px; max-width: 12em; font-size: clamp(29px, 3.8vw, 40px);
-    line-height: 1.24; font-weight: 800; letter-spacing: -0.055em; color: var(--guide-ink); text-wrap: balance;
+    max-width: 11em; margin: 0 0 25px; font-size: clamp(28px, 3.3vw, 37px);
+    line-height: 1.26; font-weight: 700; letter-spacing: -.045em;
+    color: var(--guide-ink); text-wrap: balance;
   }
   .moodad-service-guide .moodad-guide-lead {
-    margin: 0; max-width: 38em; font-size: 15px; line-height: 1.85; color: var(--guide-muted);
+    max-width: 37em; margin: 0; font-size: 15.5px; font-weight: 400;
+    line-height: 1.85; letter-spacing: -.012em; color: var(--guide-muted);
   }
-  .moodad-service-guide .moodad-guide-questions { grid-area: questions; display: grid; gap: 10px; min-width: 0; }
+  .moodad-service-guide .moodad-guide-lead + .moodad-guide-lead { margin-top: 15px; }
+  .moodad-service-guide .moodad-guide-questions {
+    grid-area: questions; min-width: 0; border-top: 1px solid var(--guide-line);
+  }
   .moodad-service-guide details {
-    min-width: 0; margin: 0; padding: 0; border: 1px solid var(--guide-line);
-    border-radius: 14px; background: rgba(255,255,255,.92);
-    box-shadow: 0 2px 7px rgba(26,48,74,.025);
-    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-  }
-  .moodad-service-guide details[open] {
-    border-color: #b5d7eb; background: var(--guide-paper);
-    box-shadow: 0 8px 24px rgba(20,56,84,.055);
+    min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--guide-line);
+    border-radius: 0; background: transparent; box-shadow: none;
   }
   .moodad-service-guide summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 15px;
-    min-height: 68px; padding: 15px 18px 15px 21px; list-style: none;
-    font-size: 15.5px; line-height: 1.48; font-weight: 700; letter-spacing: -.025em;
-    cursor: pointer; color: var(--guide-ink); border-radius: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 19px;
+    min-height: 70px; margin: 0; padding: 18px 2px; border-radius: 0; list-style: none;
+    color: var(--guide-ink); font-size: 15.5px; line-height: 1.55;
+    font-weight: 600; letter-spacing: -.02em; cursor: pointer;
+    transition: color .18s ease;
   }
   .moodad-service-guide summary::-webkit-details-marker { display: none; }
   .moodad-service-guide summary::marker { content: ""; }
+  .moodad-service-guide summary span { flex: 1; min-width: 0; }
   .moodad-service-guide summary::after {
-    content: ""; display: block; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%;
-    background: linear-gradient(#51667c,#51667c) center/12px 1.5px no-repeat, linear-gradient(#51667c,#51667c) center/1.5px 12px no-repeat, #edf3f7;
-    transition: background-color .2s ease, transform .2s ease;
+    content: ""; display: block; flex: 0 0 18px; width: 18px; height: 18px;
+    color: #c2c9cd;
+    background: linear-gradient(currentColor,currentColor) center/14px 1px no-repeat,
+                linear-gradient(currentColor,currentColor) center/1px 14px no-repeat;
   }
   .moodad-service-guide details[open] summary { color: var(--guide-accent); }
   .moodad-service-guide details[open] summary::after {
-    background: linear-gradient(#0e79b1,#0e79b1) center/12px 1.5px no-repeat, #e4f3fc;
+    color: var(--guide-accent); background: linear-gradient(currentColor,currentColor) center/14px 1px no-repeat;
   }
-  .moodad-service-guide summary span { flex: 1; min-width: 0; }
   .moodad-service-guide summary:focus-visible, .moodad-service-guide a:focus-visible {
-    outline: 2px solid var(--guide-accent); outline-offset: 3px;
+    outline: 2px solid var(--guide-accent); outline-offset: 4px;
   }
   .moodad-service-guide details .moodad-guide-answer {
-    margin: 0 21px; padding: 16px 0 18px; border-top: 1px solid #e9eef3;
-    font-size: 14px; line-height: 1.8; color: var(--guide-muted);
+    margin: 0; padding: 0 26px 22px 2px; color: var(--guide-muted);
+    font-size: 14px; font-weight: 400; line-height: 1.85;
   }
-  .moodad-service-guide .moodad-guide-answer p { margin: 0; font-size: 14px; line-height: 1.8; }
-  .moodad-service-guide .moodad-guide-answer ul { padding: 0; margin: 0; list-style: none; }
-  .moodad-service-guide .moodad-guide-answer li { position: relative; margin: 0; padding: 0 0 12px 14px; }
-  .moodad-service-guide .moodad-guide-answer li::before {
-    content: ""; position: absolute; left: 0; top: .76em; width: 5px; height: 5px; border-radius: 50%; background: #7ab5db;
-  }
-  .moodad-service-guide .moodad-guide-answer li + li { padding-top: 12px; border-top: 1px solid #edf1f5; }
-  .moodad-service-guide .moodad-guide-answer li + li::before { top: calc(12px + .76em); }
+  .moodad-service-guide .moodad-guide-answer p { margin: 0; font-size: 14px; line-height: 1.85; }
+  .moodad-service-guide .moodad-guide-answer ul { margin: 0; padding: 0; list-style: none; }
+  .moodad-service-guide .moodad-guide-answer li { margin: 0; padding: 11px 0; }
+  .moodad-service-guide .moodad-guide-answer li + li { border-top: 1px solid #41464b; }
+  .moodad-service-guide .moodad-guide-answer li:first-child { padding-top: 0; }
   .moodad-service-guide .moodad-guide-answer li:last-child { padding-bottom: 0; }
-  .moodad-service-guide .moodad-guide-answer strong { color: var(--guide-ink); font-weight: 700; }
+  .moodad-service-guide .moodad-guide-answer strong { font-weight: 650; color: var(--guide-ink); }
   .moodad-service-guide .moodad-guide-links {
-    grid-area: links; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px;
-    margin: 0; padding-top: 21px; border-top: 1px solid var(--guide-line); font-size: 13px;
+    grid-area: links; display: grid; grid-template-columns: repeat(3,minmax(0,max-content));
+    align-items: start; justify-content: start; column-gap: clamp(14px, 2vw, 22px); row-gap: 15px;
+    margin: 0; padding: 1px 0 0; font-size: 13px; line-height: 1.6;
   }
   .moodad-service-guide .moodad-guide-links a {
-    display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 9px; min-height: 45px;
-    padding: 9px 5px; color: #334b61; background: rgba(255,255,255,.74);
-    border: 1px solid #dbe4ec; border-radius: 9px; font-size: 13px; line-height: 1.4;
-    font-weight: 650; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-  }
-  .moodad-service-guide .moodad-guide-links a:last-child::after {
-    content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-top: 1.4px solid currentColor;
-    border-right: 1.4px solid currentColor; transform: rotate(45deg); margin-right: 2px;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 9px 0;
+    align-self: start; color: var(--guide-muted); background: transparent;
+    border: 0; border-radius: 0; box-shadow: none; font-size: 13px; font-weight: 500;
+    line-height: 1.6; text-decoration-line: underline; text-decoration-color: #747a80;
+    text-underline-offset: 5px; text-decoration-thickness: 1px;
+    transition: color .18s ease, text-decoration-color .18s ease;
   }
   .moodad-service-guide .moodad-guide-links a:last-child {
-    grid-column: 1 / -1; justify-content: space-between; padding-left: 17px; padding-right: 17px; color: #fff;
-    background: #172b40; border-color: #172b40;
+    grid-column: 1 / -1; justify-self: start; display: inline-flex; gap: 14px;
+    align-items: center; padding: 7px 0 8px; margin: 1px 0 0;
+    border-bottom: 1px solid #a0a9ae; color: var(--guide-ink); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+  }
+  .moodad-service-guide .moodad-guide-links a:last-child::after {
+    content: ""; flex: 0 0 8px; width: 8px; height: 8px;
+    border-top: 1px solid currentColor; border-right: 1px solid currentColor;
+    transform: rotate(45deg); margin-right: 4px;
   }
   @media (hover: hover) and (pointer: fine) {
-    .moodad-service-guide details:hover { border-color: #b6cfe1; box-shadow: 0 5px 16px rgba(20,56,84,.06); }
-    .moodad-service-guide summary:hover::after { background-color: #dcecf6; }
-    .moodad-service-guide .moodad-guide-links a:hover { color: var(--guide-accent); border-color: #bad7e9; background: #fff; }
-    .moodad-service-guide .moodad-guide-links a:last-child:hover { color: #fff; background: #234760; border-color: #234760; }
+    .moodad-service-guide summary:hover, .moodad-service-guide .moodad-guide-links a:hover { color: var(--guide-accent); }
+    .moodad-service-guide .moodad-guide-links a:hover { text-decoration-color: var(--guide-accent); }
+    .moodad-service-guide .moodad-guide-links a:last-child:hover { border-bottom-color: var(--guide-accent); }
   }
   @media (max-width: 820px) {
-    .moodad-service-guide .moodad-guide-inner { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "intro" "questions" "links"; gap: 24px; max-width: 650px; }
-    .moodad-service-guide .moodad-guide-intro { padding-top: 0; }
-    .moodad-service-guide h2 { max-width: none; margin-bottom: 12px; }
-    .moodad-service-guide .moodad-guide-intro::before { margin-bottom: 15px; }
+    .moodad-service-guide .moodad-guide-inner {
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
+      grid-template-areas: "intro" "questions" "links"; max-width: 650px; gap: 30px;
+    }
+    .moodad-service-guide h2 { max-width: none; margin-bottom: 18px; text-wrap: wrap; }
+    .moodad-service-guide .moodad-guide-links { row-gap: 9px; }
   }
   @media (max-width: 480px) {
-    .moodad-service-guide { padding: 46px 18px 44px; }
-    .moodad-service-guide .moodad-guide-inner { gap: 21px; }
-    .moodad-service-guide h2 { font-size: 29px; }
-    .moodad-service-guide .moodad-guide-lead { font-size: 14px; line-height: 1.8; }
-    .moodad-service-guide .moodad-guide-questions { gap: 8px; }
-    .moodad-service-guide summary { min-height: 63px; padding: 12px 12px 12px 15px; font-size: 14.5px; gap: 10px; }
-    .moodad-service-guide summary::after { flex-basis: 30px; width: 30px; height: 30px; }
-    .moodad-service-guide details .moodad-guide-answer { margin: 0 15px; padding-top: 14px; padding-bottom: 16px; }
-    .moodad-service-guide .moodad-guide-links { gap: 6px; padding-top: 17px; }
-    .moodad-service-guide .moodad-guide-links a { padding: 9px 5px; gap: 7px; font-size: 12px; line-height: 1.45; }
-    .moodad-service-guide .moodad-guide-links a:last-child { grid-column: 1 / -1; justify-content: space-between; padding: 12px 14px; font-size: 13px; }
+    .moodad-service-guide { padding: 44px 20px 48px; }
+    .moodad-service-guide .moodad-guide-inner { gap: 25px; }
+    .moodad-service-guide h2 { font-size: 27px; line-height: 1.32; }
+    .moodad-service-guide .moodad-guide-lead { font-size: 14.5px; line-height: 1.8; }
+    .moodad-service-guide .moodad-guide-lead + .moodad-guide-lead { margin-top: 13px; }
+    .moodad-service-guide summary { min-height: 64px; font-size: 14.5px; padding: 16px 0; gap: 14px; }
+    .moodad-service-guide details .moodad-guide-answer { padding: 0 14px 19px 0; }
+    .moodad-service-guide .moodad-guide-links { column-gap: 15px; row-gap: 7px; }
+    .moodad-service-guide .moodad-guide-links a { font-size: 12.5px; }
+    .moodad-service-guide .moodad-guide-links a:last-child { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .moodad-service-guide details, .moodad-service-guide summary::after, .moodad-service-guide .moodad-guide-links a { transition: none; }
+    .moodad-service-guide summary, .moodad-service-guide .moodad-guide-links a { transition: none; }
   }
 </style>
 
@@ -10932,7 +10932,8 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   <div class="moodad-guide-inner">
     <div class="moodad-guide-intro">
     <h2 id="moodad-service-guide-title">무드애드 광고 서비스 안내</h2>
-    <p class="moodad-guide-lead">무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다. 전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅과 전문 홈페이지 제작을 제공합니다.</p>
+    <p class="moodad-guide-lead">무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다.</p>
+    <p class="moodad-guide-lead">전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅과 전문 홈페이지 제작까지 제공합니다.</p>
     </div>
     <div class="moodad-guide-questions">
       <details>
