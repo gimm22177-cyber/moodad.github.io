@@ -30,7 +30,7 @@ with sync_playwright() as pw:
    page.wait_for_function("Array.from(document.querySelectorAll('.hero img')).every(im=>im.complete&&im.naturalWidth>0)")
    def widthcheck():
     r=page.evaluate('''() => ({w:document.documentElement.scrollWidth, v:innerWidth, clip:[...document.querySelectorAll('main h1 span, main h2, main h3')].filter(x=>x.getBoundingClientRect().width>0&&x.scrollWidth>x.clientWidth+2).map(x=>[x.innerText,x.scrollWidth,x.clientWidth])})''')
-    assert r['w']<=w+1,(p.name,w,r);assert not r['clip'],(p.name,w,'clipped headings',r['clip'])
+    assert r['w']<=w+1,(p.name,w,r,page.evaluate("Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+2 && el.getBoundingClientRect().width>0).slice(0,20).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right])"));assert not r['clip'],(p.name,w,'clipped headings',r['clip'])
    widthcheck(); assert not errs,(p,w,errs)
    if w in (1440,390):page.screenshot(path=str(shots/f'{p.stem}-{w}-hero.png'))
    menu=page.locator('.nav-services');menu.locator('summary').click();assert menu.get_attribute('open') is not None;page.keyboard.press('Escape');assert menu.get_attribute('open') is None
