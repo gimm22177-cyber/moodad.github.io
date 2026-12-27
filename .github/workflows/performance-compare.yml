@@ -39,7 +39,7 @@ jobs:
             }catch{res.writeHead(404);res.end();}
           });
           const files=['index.html','service-only.html'];
-          const assets=['image','길pc','길모바',...Array.from({length:8},(_,i)=>'images/8가지'+(i+1))];
+          const assets=['image',...Array.from({length:8},(_,i)=>'images/8가지'+(i+1))];
           const styles=s=>[...s.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map(m=>m[1]);
           (async()=>{
             await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -88,7 +88,7 @@ jobs:
                   pages.push({page,layout,errors});
                 }
                 const a=pages[0].layout,b=pages[1].layout;
-                if(a.title!==b.title||a.forms!==b.forms||a.images!==b.images||a.headline!==b.headline||a.benefits!==b.benefits||a.animationRules!==b.animationRules)failed=true;
+                if(a.height!==b.height||a.width!==b.width||a.title!==b.title||a.forms!==b.forms||a.images!==b.images||a.headline!==b.headline||a.benefits!==b.benefits||a.animationRules!==b.animationRules)failed=true;
                 for(const fraction of [0,0.5,0.98]){
                   const shots=[];
                   for(const [i,v] of pages.entries()){
