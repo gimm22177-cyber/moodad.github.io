@@ -234,3 +234,6 @@
 .compare-note{text-align:left;font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){.wire-panel.is-active{animation:none}}
+
+/* Keep the keyboard skip link out of the viewport until focused. */
+.skip:not(:focus-visible){clip-path:inset(50%)}
