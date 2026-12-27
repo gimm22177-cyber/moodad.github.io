@@ -9130,20 +9130,6 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   }
 }
 
-
-    /* ===== SEO H1 숨김 텍스트: 화면 디자인 영향 없음 ===== */
-    .seo-hidden-text {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      padding: 0 !important;
-      margin: -1px !important;
-      overflow: hidden !important;
-      clip: rect(0, 0, 0, 0) !important;
-      clip-path: inset(50%) !important;
-      white-space: nowrap !important;
-      border: 0 !important;
-    }
 </style>
 
 
@@ -9152,38 +9138,149 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "LocalBusiness",
       "@id": "https://moodad.kr/#business",
       "name": "무드애드",
       "alternateName": "MOOD AD",
       "url": "https://moodad.kr/",
-      "logo": "https://moodad.kr/moodad-blog.png",
-      "image": "https://moodad.kr/moodad-blog.png",
-      "description": "대구 광고대행사 무드애드는 플레이스 마케팅, 브랜드 블로그, 플레이스 검색 강화, 바이럴 마케팅, SNS 마케팅, 당근 마케팅, 검색광고, 체험단·기자단을 업종별 맞춤으로 설계하고 관리합니다.",
-      "areaServed": {
-        "@type": "City",
-        "name": "대구광역시"
+      "logo": "https://moodad.kr/%EB%AC%B4%EB%93%9C%EC%95%A0%EB%93%9C%EB%A1%9C%EA%B3%A0.jpg",
+      "image": "https://moodad.kr/moodad-og-image.png",
+      "description": "무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다. 전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅을 제공합니다.",
+      "telephone": "+82-10-5148-2579",
+      "email": "lloooll99@naver.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "남산로 85 대광M타워 6층 18호",
+        "addressLocality": "중구",
+        "addressRegion": "대구광역시",
+        "addressCountry": "KR"
       },
-      "knowsAbout": [
-        "대구 광고대행사",
-        "온라인마케팅",
-        "네이버 플레이스 마케팅",
-        "플레이스 검색 강화",
-        "브랜드 블로그",
-        "바이럴 마케팅",
-        "SNS 마케팅",
-        "인스타그램 마케팅",
-        "페이스북 마케팅",
-        "당근 마케팅",
-        "당근마켓 광고",
-        "지역 기반 마케팅",
-        "네이버 검색광고",
-        "체험단 마케팅",
-        "기자단 마케팅"
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "대구광역시"
+        },
+        {
+          "@type": "Country",
+          "name": "대한민국"
+        }
       ],
       "sameAs": [
-        "https://open.kakao.com/me/mood_ad"
-      ]
+        "https://map.naver.com/p/entry/place/2008291299",
+        "https://blog.naver.com/mood_ad",
+        "https://www.daangn.com/kr/local-profile/%EB%AC%B4%EB%93%9C%EC%95%A0%EB%93%9C-vnbtq2ued5xw/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "광고 및 마케팅 상담",
+        "telephone": "+82-10-5148-2579",
+        "url": "https://open.kakao.com/me/mood_ad",
+        "availableLanguage": "ko"
+      },
+      "knowsAbout": [
+        "네이버 마케팅",
+        "당근 마케팅",
+        "온라인 마케팅",
+        "업종별 광고 대행",
+        "네이버 플레이스 마케팅 및 검색 강화",
+        "네이버 검색광고(파워링크)",
+        "리워드 트래픽 마케팅",
+        "브랜드 블로그 운영",
+        "체험단·기자단 마케팅",
+        "당근 비즈프로필 세팅 및 관리",
+        "당근 검색광고",
+        "당근 디스플레이 광고",
+        "당근 소식글 제작",
+        "당근 지역 타겟 마케팅",
+        "인스타그램·페이스북 메타 광고",
+        "SNS 콘텐츠 제작",
+        "바이럴 마케팅"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "@id": "https://moodad.kr/#service-catalog",
+        "name": "무드애드 광고 및 마케팅 서비스",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-naver-place"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-naver-search"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-reward-traffic"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-brand-blog"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-experience-review"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-daangn-profile"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-daangn-search"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-daangn-display"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-daangn-post"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-daangn-local"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-meta-ads"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-sns-content"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://moodad.kr/#moodad-service-viral-marketing"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebSite",
@@ -9194,25 +9291,243 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
         "@id": "https://moodad.kr/#business"
       },
       "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://moodad.kr/#webpage",
+      "url": "https://moodad.kr/",
+      "name": "대구 광고대행사 무드애드 | 온라인마케팅 | 업종별 맞춤 마케팅",
+      "isPartOf": {
+        "@id": "https://moodad.kr/#website"
+      },
+      "about": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "mainEntity": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-naver-place",
+      "name": "네이버 플레이스 마케팅 및 검색 강화",
+      "serviceType": "네이버 플레이스 마케팅 및 검색 강화",
+      "description": "플레이스 세팅, 매장 정보·키워드·소식 관리와 검색 노출 및 순위 개선을 위한 운영 전략을 설계합니다. 특정 순위나 상승을 보장하지 않습니다.",
+      "url": "https://moodad.kr/#moodad-service-naver-place",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-naver-search",
+      "name": "네이버 검색광고(파워링크)",
+      "serviceType": "네이버 검색광고(파워링크)",
+      "description": "지역과 업종에 맞는 검색 키워드, 광고 소재, 입찰가 및 예산을 설정하고 광고 성과를 점검합니다.",
+      "url": "https://moodad.kr/#moodad-service-naver-search",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-reward-traffic",
+      "name": "리워드 트래픽 마케팅",
+      "serviceType": "리워드 트래픽 마케팅",
+      "description": "캠페인 목적에 맞는 리워드 트래픽 운영 방식을 검토하고 유입 데이터를 분석합니다. 특정 검색 순위나 성과를 보장하지 않습니다.",
+      "url": "https://moodad.kr/#moodad-service-reward-traffic",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-brand-blog",
+      "name": "브랜드 블로그 운영",
+      "serviceType": "브랜드 블로그 운영",
+      "description": "업체의 전문성과 서비스 정보를 고객이 이해할 수 있도록 블로그 콘텐츠 기획 및 운영을 대행합니다.",
+      "url": "https://moodad.kr/#moodad-service-brand-blog",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-experience-review",
+      "name": "체험단·기자단 마케팅",
+      "serviceType": "체험단·기자단 마케팅",
+      "description": "업종에 맞는 참여자 모집, 콘텐츠 가이드 제공 및 캠페인 운영을 지원합니다. 광고·협찬 사실은 관련 기준에 맞게 표시합니다.",
+      "url": "https://moodad.kr/#moodad-service-experience-review",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-daangn-profile",
+      "name": "당근 비즈프로필 세팅 및 관리",
+      "serviceType": "당근 비즈프로필 세팅 및 관리",
+      "description": "지역 고객에게 매장과 서비스 정보를 전달할 수 있도록 비즈프로필을 구성하고 관리합니다.",
+      "url": "https://moodad.kr/#moodad-service-daangn-profile",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-daangn-search",
+      "name": "당근 검색광고",
+      "serviceType": "당근 검색광고",
+      "description": "검색 의도와 지역에 맞는 키워드 및 소재를 설정하고 노출·클릭 데이터를 기반으로 광고를 관리합니다.",
+      "url": "https://moodad.kr/#moodad-service-daangn-search",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-daangn-display",
+      "name": "당근 디스플레이 광고",
+      "serviceType": "당근 디스플레이 광고",
+      "description": "업종과 지역에 맞는 광고 소재, 노출 대상 및 예산을 설계하고 운영 결과를 점검합니다.",
+      "url": "https://moodad.kr/#moodad-service-daangn-display",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-daangn-post",
+      "name": "당근 소식글 제작",
+      "serviceType": "당근 소식글 제작",
+      "description": "매장 소식, 서비스 안내 및 이벤트 정보를 지역 고객이 알기 쉽게 콘텐츠로 제작합니다.",
+      "url": "https://moodad.kr/#moodad-service-daangn-post",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-daangn-local",
+      "name": "당근 지역 타겟 마케팅",
+      "serviceType": "당근 지역 타겟 마케팅",
+      "description": "지역 상권과 고객 특성을 고려해 비즈프로필, 소식글 및 광고를 연결하는 마케팅을 설계합니다.",
+      "url": "https://moodad.kr/#moodad-service-daangn-local",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-meta-ads",
+      "name": "인스타그램·페이스북 메타 광고",
+      "serviceType": "인스타그램·페이스북 메타 광고",
+      "description": "목표 고객과 광고 목적에 맞춰 소재 제작, 타겟 설정 및 광고 성과 관리를 지원합니다.",
+      "url": "https://moodad.kr/#moodad-service-meta-ads",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-sns-content",
+      "name": "SNS 콘텐츠 제작",
+      "serviceType": "SNS 콘텐츠 제작",
+      "description": "브랜드와 고객 특성에 맞춰 SNS 게시물과 광고 콘텐츠를 기획·제작합니다.",
+      "url": "https://moodad.kr/#moodad-service-sns-content",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://moodad.kr/#moodad-service-viral-marketing",
+      "name": "바이럴 마케팅",
+      "serviceType": "바이럴 마케팅",
+      "description": "업종에 맞는 온라인 채널과 콘텐츠를 통해 브랜드 인지도 및 고객 문의 확대를 돕습니다.",
+      "url": "https://moodad.kr/#moodad-service-viral-marketing",
+      "provider": {
+        "@id": "https://moodad.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      }
     }
   ]
 }
 </script>
 
 
-<style id="moodad-hidden-seo-text-style">
-  .moodad-hidden-seo-text {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    padding: 0 !important;
-    margin: -1px !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
-    clip-path: inset(50%) !important;
-    white-space: nowrap !important;
-    border: 0 !important;
+<style id="moodad-service-guide-style">
+  .moodad-service-guide {
+    width: 100%; box-sizing: border-box; padding: clamp(36px, 6vw, 64px) 20px;
+    background: #f7f9fc; color: #172238; font-family: inherit; line-height: 1.65;
+    text-align: left; word-break: keep-all; overflow-wrap: anywhere;
   }
+  .moodad-service-guide .moodad-guide-inner { max-width: 880px; margin: 0 auto; }
+  .moodad-service-guide h2 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 32px); line-height: 1.3; font-weight: 800; letter-spacing: -0.045em; color: #172238; }
+  .moodad-service-guide .moodad-guide-lead { margin: 0 0 22px; font-size: 15px; color: #465569; }
+  .moodad-service-guide details { border: 1px solid #e0e6ee; background: #fff; border-radius: 13px; margin: 8px 0; padding: 0; }
+  .moodad-service-guide summary { padding: 15px 18px; font-size: 16px; font-weight: 700; cursor: pointer; color: #172238; }
+  .moodad-service-guide summary:focus-visible, .moodad-service-guide a:focus-visible { outline: 2px solid #3865a6; outline-offset: 3px; border-radius: 5px; }
+  .moodad-service-guide details .moodad-guide-answer { padding: 0 18px 17px; font-size: 14px; color: #465569; }
+  .moodad-service-guide .moodad-guide-answer p { margin: 0 0 8px; font-size: 14px; }
+  .moodad-service-guide .moodad-guide-answer ul { padding-left: 20px; margin: 0; list-style: disc; }
+  .moodad-service-guide .moodad-guide-answer li { margin: 0 0 9px; }
+  .moodad-service-guide .moodad-guide-answer strong { color: #172238; }
+  .moodad-service-guide a { color: #244e89; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .moodad-service-guide .moodad-guide-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 17px 0 0; font-size: 14px; }
+  @media (max-width: 480px) { .moodad-service-guide { padding-left: 16px; padding-right: 16px; } .moodad-service-guide summary { font-size: 15px; padding: 13px 14px; } .moodad-service-guide details .moodad-guide-answer { padding: 0 14px 14px; } }
 </style>
 
 
@@ -9734,32 +10049,6 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
 </head>
 <body>
 
-  <div class="moodad-hidden-seo-text" aria-hidden="true">
-    <h2>대구 광고대행사를 찾고 계신다면</h2>
-    <p>
-      무드애드는 대구 광고대행사로서 온라인마케팅 전략을 바탕으로 네이버 플레이스 검색 강화,
-      체험단, 기자단, 검색광고, 리워드 트래픽, 블로그 마케팅,당근 마케팅, 바이럴 마케팅 등 함께 관리하며 매장 홍보와 문의 전환을 돕습니다.
-    </p>
-
-    <h2>온라인마케팅 흐름을 함께 설계하는 이유</h2>
-    <p>
-      온라인마케팅은 하나의 광고만 운영하는 것이 아니라 플레이스, 블로그, 검색광고, 리뷰 콘텐츠,
-      유입 경로를 함께 설계해야 실제 방문과 상담 문의로 이어질 수 있습니다.
-    </p>
-
-    <h2>네이버 플레이스 검색 강화 마케팅 전략</h2>
-    <p>
-      네이버 플레이스 검색 강화는 플레이스 세팅, 키워드 구성, 리뷰 관리, 체험단 운영,
-      검색광고 흐름을 함께 설계해야 지역 고객의 실제 방문과 문의로 이어질 수 있습니다.
-    </p>
-
-    <h2>광고대행사 선택 기준</h2>
-    <p>
-      광고대행사를 선택할 때는 노출 수치만 보는 것이 아니라 매장 상황에 맞는 온라인마케팅 전략,
-      꾸준한 관리, 플레이스와 블로그와 검색광고를 연결하는 실행력이 중요합니다.
-    </p>
-  </div>
-
 <header class="topbar">
 <div class="topbar-inner">
 <a class="brand" href="service-only.html"><span class="mood">MOOD</span><span class="ad">AD</span></a>
@@ -9797,7 +10086,6 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
 <div class="hero-copy" style="letter-spacing: -0.05em;">
 <div class="hero-glass-note">광고주들의 삶을 개선해나가자</div>
 <h1 class="hero-main-title">
-<span class="seo-hidden-text">대구 광고 대행사 무드애드</span>
 <span class="typing-block hero-typing-block">
 <span class="typing-line hero-line-1" id="typing-line-1"></span>
 <span class="typing-line hero-line-2" id="typing-line-2"></span>
@@ -10520,6 +10808,49 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
 </div>
 </div>
 </section>
+<div class="moodad-service-guide" id="moodad-service-guide" role="region" aria-labelledby="moodad-service-guide-title">
+  <div class="moodad-guide-inner">
+    <h2 id="moodad-service-guide-title">무드애드 광고 서비스 안내</h2>
+    <p class="moodad-guide-lead">무드애드(MOOD AD)는 대구에 위치한 네이버·당근 마케팅 전문 종합 광고대행사입니다. 전국의 소상공인, 자영업자 및 기업을 대상으로 업종별 맞춤형 온라인 마케팅을 제공합니다.</p>
+      <details>
+        <summary>네이버 마케팅은 어떤 서비스를 제공하나요?</summary>
+        <div class="moodad-guide-answer"><ul>
+          <li id="moodad-service-naver-place"><strong>네이버 플레이스 마케팅 및 검색 강화</strong> — 플레이스 세팅, 매장 정보·키워드·소식 관리와 검색 노출 및 순위 개선을 위한 운영 전략을 설계합니다. 특정 순위나 상승을 보장하지 않습니다.</li>
+          <li id="moodad-service-naver-search"><strong>네이버 검색광고(파워링크)</strong> — 지역과 업종에 맞는 검색 키워드, 광고 소재, 입찰가 및 예산을 설정하고 광고 성과를 점검합니다.</li>
+          <li id="moodad-service-reward-traffic"><strong>리워드 트래픽 마케팅</strong> — 캠페인 목적에 맞는 리워드 트래픽 운영 방식을 검토하고 유입 데이터를 분석합니다. 특정 검색 순위나 성과를 보장하지 않습니다.</li>
+          <li id="moodad-service-brand-blog"><strong>브랜드 블로그 운영</strong> — 업체의 전문성과 서비스 정보를 고객이 이해할 수 있도록 블로그 콘텐츠 기획 및 운영을 대행합니다.</li>
+          <li id="moodad-service-experience-review"><strong>체험단·기자단 마케팅</strong> — 업종에 맞는 참여자 모집, 콘텐츠 가이드 제공 및 캠페인 운영을 지원합니다. 광고·협찬 사실은 관련 기준에 맞게 표시합니다.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>당근 마케팅은 어떤 서비스를 제공하나요?</summary>
+        <div class="moodad-guide-answer"><ul>
+          <li id="moodad-service-daangn-profile"><strong>당근 비즈프로필 세팅 및 관리</strong> — 지역 고객에게 매장과 서비스 정보를 전달할 수 있도록 비즈프로필을 구성하고 관리합니다.</li>
+          <li id="moodad-service-daangn-search"><strong>당근 검색광고</strong> — 검색 의도와 지역에 맞는 키워드 및 소재를 설정하고 노출·클릭 데이터를 기반으로 광고를 관리합니다.</li>
+          <li id="moodad-service-daangn-display"><strong>당근 디스플레이 광고</strong> — 업종과 지역에 맞는 광고 소재, 노출 대상 및 예산을 설계하고 운영 결과를 점검합니다.</li>
+          <li id="moodad-service-daangn-post"><strong>당근 소식글 제작</strong> — 매장 소식, 서비스 안내 및 이벤트 정보를 지역 고객이 알기 쉽게 콘텐츠로 제작합니다.</li>
+          <li id="moodad-service-daangn-local"><strong>당근 지역 타겟 마케팅</strong> — 지역 상권과 고객 특성을 고려해 비즈프로필, 소식글 및 광고를 연결하는 마케팅을 설계합니다.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>SNS 및 기타 온라인 마케팅도 가능한가요?</summary>
+        <div class="moodad-guide-answer"><ul>
+          <li id="moodad-service-meta-ads"><strong>인스타그램·페이스북 메타 광고</strong> — 목표 고객과 광고 목적에 맞춰 소재 제작, 타겟 설정 및 광고 성과 관리를 지원합니다.</li>
+          <li id="moodad-service-sns-content"><strong>SNS 콘텐츠 제작</strong> — 브랜드와 고객 특성에 맞춰 SNS 게시물과 광고 콘텐츠를 기획·제작합니다.</li>
+          <li id="moodad-service-viral-marketing"><strong>바이럴 마케팅</strong> — 업종에 맞는 온라인 채널과 콘텐츠를 통해 브랜드 인지도 및 고객 문의 확대를 돕습니다.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>온라인 광고대행사를 선택할 때 무엇을 확인해야 하나요?</summary>
+        <div class="moodad-guide-answer"><p>매장 상황에 맞는 목표 설정, 광고비와 대행 범위의 구분, 진행 과정과 성과 보고 여부를 확인하는 것이 중요합니다. 무드애드는 매체별 광고와 콘텐츠, 고객 유입 및 문의 흐름을 함께 고려해 전략을 설계합니다.</p></div>
+      </details>
+      <details>
+        <summary>대구가 아닌 다른 지역도 광고 대행이 가능한가요?</summary>
+        <div class="moodad-guide-answer"><p>대구광역시 중구에 소재한 무드애드는 전국의 소상공인, 자영업자 및 기업을 대상으로 온라인 광고 대행을 제공합니다. 업종과 지역, 예산에 따라 진행 범위를 상담 후 안내합니다.</p></div>
+      </details>
+    <p class="moodad-guide-links"><a href="https://map.naver.com/p/entry/place/2008291299" target="_blank" rel="noopener noreferrer">네이버 플레이스</a><a href="https://blog.naver.com/mood_ad" target="_blank" rel="noopener noreferrer">공식 블로그</a><a href="https://www.daangn.com/kr/local-profile/%EB%AC%B4%EB%93%9C%EC%95%A0%EB%93%9C-vnbtq2ued5xw/" target="_blank" rel="noopener noreferrer">당근 비즈프로필</a><a href="service-only.html">광고 서비스 및 사례 자세히 보기</a></p>
+  </div>
+</div>
 </main>
 <footer class="site-footer">
 <div class="site-footer-inner">
