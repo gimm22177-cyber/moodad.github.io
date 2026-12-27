@@ -1,0 +1,26 @@
+name: Independent service pages QA
+on:
+  push:
+    branches: [test/independent-service-pages-20261227]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser and Korean typography
+        run: |
+          pip install playwright lxml
+          playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Responsive and metadata tests
+        run: python test-service-pages.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: service-page-screenshots
+          path: shots/
