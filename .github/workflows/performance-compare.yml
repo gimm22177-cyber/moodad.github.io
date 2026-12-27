@@ -1,0 +1,118 @@
+name: Compare performance candidate with backup
+on:
+  push:
+    branches: [test/performance-browser-20261227]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare original and browser test dependencies
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/moodad-before" b1601b3a4434f441ee4ef4c73f7f76901b7aabb9
+          npm install --prefix "$RUNNER_TEMP/moodad-test" --no-audit --no-fund playwright@1.51.1 pngjs@7.0.0
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/moodad-test/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+      - name: Compare rendering, CSS rules and decoded image pixels without external requests
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/moodad-test/node_modules"
+          export CHROME_PATH="$(command -v google-chrome || true)"
+          node <<'JS'
+          const fs=require('node:fs'), path=require('node:path'), http=require('node:http');
+          const {chromium}=require('playwright'), {PNG}=require('pngjs');
+          const original=path.join(process.env.RUNNER_TEMP,'moodad-before'), optimized=process.cwd();
+          const types={'.html':'text/html; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
+          const server=http.createServer((req,res)=>{
+            try{
+              const url=new URL(req.url,'http://localhost'), seg=decodeURIComponent(url.pathname).split('/').filter(Boolean);
+              const dir=seg.shift()==='before'?original:optimized;
+              const filename=path.resolve(dir,...seg);
+              if(!filename.startsWith(dir+path.sep)||!fs.statSync(filename).isFile()){res.writeHead(404);res.end();return;}
+              res.setHeader('Content-Type',types[path.extname(filename).toLowerCase()]||'application/octet-stream');
+              res.end(fs.readFileSync(filename));
+            }catch{res.writeHead(404);res.end();}
+          });
+          const files=['index.html','service-only.html'];
+          const assets=['image','길pc','길모바',...Array.from({length:8},(_,i)=>'images/8가지'+(i+1))];
+          const styles=s=>[...s.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map(m=>m[1]);
+          (async()=>{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            const origin='http://127.0.0.1:'+server.address().port;
+            const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']});
+            let failed=false;
+            const context=await browser.newContext();
+            await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+            const tester=await context.newPage();
+            await tester.goto(origin+'/after/index.html',{waitUntil:'domcontentloaded'});
+            for(const file of files){
+              const a=styles(fs.readFileSync(path.join(original,file),'utf8')),b=styles(fs.readFileSync(path.join(optimized,file),'utf8'));
+              const result=await tester.evaluate(({a,b})=>{
+                const rules=s=>{const sheet=new CSSStyleSheet();sheet.replaceSync(s);return Array.from(sheet.cssRules,r=>r.cssText)};
+                let mismatches=[],count=0;
+                for(let i=0;i<a.length;i++){const x=rules(a[i]),y=rules(b[i]);count+=x.length;if(x.length!==y.length||x.some((r,n)=>r!==y[n]))mismatches.push(i);}
+                return {blocks:a.length,rules:count,mismatches,countsMatch:a.length===b.length};
+              },{a,b});
+              console.log('CSS_COMPARE',file,JSON.stringify(result));
+              if(result.mismatches.length||!result.countsMatch)failed=true;
+            }
+            for(const name of assets){
+              const same=await tester.evaluate(async({name,origin})=>{
+                const load=async url=>{const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);return {width:c.width,height:c.height,data:ctx.getImageData(0,0,c.width,c.height).data}};
+                const a=await load(origin+'/before/'+name+'.png'),b=await load(origin+'/after/'+name+'.webp');
+                return a.width===b.width&&a.height===b.height&&a.data.every((v,i)=>v===b.data[i]);
+              },{name,origin});
+              console.log('IMAGE_PIXELS',name,same);
+              if(!same)failed=true;
+            }
+            await tester.close();
+            fs.mkdirSync('performance-screenshots',{recursive:true});
+            for(const size of [{width:1440,height:900},{width:390,height:844}]){
+              for(const file of files){
+                const pages=[];
+                for(const version of ['before','after']){
+                  const page=await context.newPage({viewport:size});
+                  await page.setViewportSize(size);
+                  await page.addInitScript(()=>{let seed=42;Math.random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};});
+                  const errors=[];
+                  page.on('pageerror',e=>errors.push(e.message));
+                  await page.goto(origin+'/'+version+'/'+file,{waitUntil:'domcontentloaded'});
+                  await page.waitForTimeout(1600);
+                  const layout=await page.evaluate(()=>({title:document.title,height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,forms:document.querySelectorAll('form').length,images:document.querySelectorAll('img').length,headline:!!document.querySelector('h1'),benefits:!!document.querySelector('#contact-benefits-head'),animationRules:[...document.querySelectorAll('style')].reduce((n,s)=>n+(s.textContent.match(/@keyframes\b/g)||[]).length,0)}));
+                  console.log('LAYOUT',size.width,file,version,JSON.stringify({...layout,pageErrors:errors.length}));
+                  pages.push({page,layout,errors});
+                }
+                const a=pages[0].layout,b=pages[1].layout;
+                if(a.title!==b.title||a.forms!==b.forms||a.images!==b.images||a.headline!==b.headline||a.benefits!==b.benefits||a.animationRules!==b.animationRules)failed=true;
+                for(const fraction of [0,0.5,0.98]){
+                  const shots=[];
+                  for(const [i,v] of pages.entries()){
+                    await v.page.evaluate(f=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f),fraction);
+                    await v.page.waitForTimeout(900);
+                    const name=size.width+'-'+file.replace('.html','')+'-'+fraction+'-'+(i?'after':'before')+'.png';
+                    shots.push(await v.page.screenshot({path:'performance-screenshots/'+name,animations:'disabled'}));
+                  }
+                  const x=PNG.sync.read(shots[0]),y=PNG.sync.read(shots[1]);let changed=0;
+                  for(let i=0;i<x.data.length;i+=4){if(Math.max(Math.abs(x.data[i]-y.data[i]),Math.abs(x.data[i+1]-y.data[i+1]),Math.abs(x.data[i+2]-y.data[i+2]))>8)changed++;}
+                  console.log('SCREENSHOT_DIFF',size.width,file,fraction,(changed/(x.width*x.height)*100).toFixed(2)+'%');
+                }
+                await Promise.all(pages.map(v=>v.page.close()));
+              }
+            }
+            await browser.close();server.close();
+            if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);server.close();process.exit(1)});
+          JS
+      - name: Save comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moodad-before-after-screenshots
+          path: performance-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
