@@ -9541,9 +9541,10 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   }
   .moodad-service-guide .moodad-guide-inner {
     display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr); align-items: start;
-    gap: 28px clamp(32px, 5vw, 68px); max-width: 1100px; margin: 0 auto;
+    grid-template-areas: "intro questions" "links questions"; grid-template-rows: auto 1fr;
+    gap: 24px clamp(32px, 5vw, 68px); max-width: 1100px; margin: 0 auto;
   }
-  .moodad-service-guide .moodad-guide-intro { padding: 9px 0 0; min-width: 0; }
+  .moodad-service-guide .moodad-guide-intro { grid-area: intro; padding: 9px 0 0; min-width: 0; }
   .moodad-service-guide .moodad-guide-intro::before {
     content: ""; display: block; width: 38px; height: 4px; margin: 0 0 21px;
     border-radius: 3px; background: #18a8f1;
@@ -9555,7 +9556,7 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   .moodad-service-guide .moodad-guide-lead {
     margin: 0; max-width: 38em; font-size: 15px; line-height: 1.85; color: var(--guide-muted);
   }
-  .moodad-service-guide .moodad-guide-questions { display: grid; gap: 10px; min-width: 0; }
+  .moodad-service-guide .moodad-guide-questions { grid-area: questions; display: grid; gap: 10px; min-width: 0; }
   .moodad-service-guide details {
     min-width: 0; margin: 0; padding: 0; border: 1px solid var(--guide-line);
     border-radius: 14px; background: rgba(255,255,255,.92);
@@ -9602,22 +9603,21 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
   .moodad-service-guide .moodad-guide-answer li:last-child { padding-bottom: 0; }
   .moodad-service-guide .moodad-guide-answer strong { color: var(--guide-ink); font-weight: 700; }
   .moodad-service-guide .moodad-guide-links {
-    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
-    margin: 3px 0 0; padding-top: 21px; border-top: 1px solid var(--guide-line); font-size: 13px;
+    grid-area: links; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px;
+    margin: 0; padding-top: 21px; border-top: 1px solid var(--guide-line); font-size: 13px;
   }
   .moodad-service-guide .moodad-guide-links a {
-    display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 43px;
-    padding: 9px 15px; color: #334b61; background: rgba(255,255,255,.74);
+    display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 9px; min-height: 45px;
+    padding: 9px 5px; color: #334b61; background: rgba(255,255,255,.74);
     border: 1px solid #dbe4ec; border-radius: 9px; font-size: 13px; line-height: 1.4;
     font-weight: 650; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
   }
-  .moodad-service-guide .moodad-guide-links a::after {
+  .moodad-service-guide .moodad-guide-links a:last-child::after {
     content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-top: 1.4px solid currentColor;
     border-right: 1.4px solid currentColor; transform: rotate(45deg); margin-right: 2px;
   }
-  .moodad-service-guide .moodad-guide-links a[target="_blank"]::after { transform: none; }
   .moodad-service-guide .moodad-guide-links a:last-child {
-    margin-left: auto; padding-left: 19px; padding-right: 19px; color: #fff;
+    grid-column: 1 / -1; justify-content: space-between; padding-left: 17px; padding-right: 17px; color: #fff;
     background: #172b40; border-color: #172b40;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -9627,11 +9627,10 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
     .moodad-service-guide .moodad-guide-links a:last-child:hover { color: #fff; background: #234760; border-color: #234760; }
   }
   @media (max-width: 820px) {
-    .moodad-service-guide .moodad-guide-inner { grid-template-columns: minmax(0,1fr); gap: 24px; max-width: 650px; }
+    .moodad-service-guide .moodad-guide-inner { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "intro" "questions" "links"; gap: 24px; max-width: 650px; }
     .moodad-service-guide .moodad-guide-intro { padding-top: 0; }
     .moodad-service-guide h2 { max-width: none; margin-bottom: 12px; }
     .moodad-service-guide .moodad-guide-intro::before { margin-bottom: 15px; }
-    .moodad-service-guide .moodad-guide-links a:last-child { margin-left: 0; }
   }
   @media (max-width: 480px) {
     .moodad-service-guide { padding: 46px 18px 44px; }
@@ -9642,9 +9641,9 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
     .moodad-service-guide summary { min-height: 63px; padding: 12px 12px 12px 15px; font-size: 14.5px; gap: 10px; }
     .moodad-service-guide summary::after { flex-basis: 30px; width: 30px; height: 30px; }
     .moodad-service-guide details .moodad-guide-answer { margin: 0 15px; padding-top: 14px; padding-bottom: 16px; }
-    .moodad-service-guide .moodad-guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 17px; }
-    .moodad-service-guide .moodad-guide-links a { padding: 9px 10px; gap: 8px; justify-content: space-between; }
-    .moodad-service-guide .moodad-guide-links a:last-child { grid-column: 1 / -1; justify-content: space-between; }
+    .moodad-service-guide .moodad-guide-links { gap: 6px; padding-top: 17px; }
+    .moodad-service-guide .moodad-guide-links a { padding: 9px 5px; gap: 7px; font-size: 12px; line-height: 1.45; }
+    .moodad-service-guide .moodad-guide-links a:last-child { grid-column: 1 / -1; justify-content: space-between; padding: 12px 14px; font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .moodad-service-guide details, .moodad-service-guide summary::after, .moodad-service-guide .moodad-guide-links a { transition: none; }
