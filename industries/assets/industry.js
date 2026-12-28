@@ -7,3 +7,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('arrived');observer.unobserve(entry.target);}}),{threshold:0.12});
  document.querySelectorAll('.rec,.track,.hub-tile').forEach(el=>observer.observe(el));
 }
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.hero,.rec').forEach(el=>{
+  let raf=0,x=0,y=0;el.dataset.motion='';
+  const draw=()=>{raf=0;el.style.setProperty('--mx',x.toFixed(3));el.style.setProperty('--my',y.toFixed(3));};
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));if(!raf)raf=requestAnimationFrame(draw);},{passive:true});
+  el.addEventListener('pointerleave',()=>{x=y=0;if(!raf)raf=requestAnimationFrame(draw);});
+ });
+}
