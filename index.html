@@ -10166,6 +10166,22 @@ html, body { width: 100%; min-height: 100%; height: auto; overflow-x: hidden; ov
 <script src="https://www.google.com/recaptcha/api.js?hl=ko" async defer></script>
 <link rel="stylesheet" href="/services/assets/mega-20261228.css">
 <script defer src="/services/assets/mega-20261228.js"></script>
+<style id="moodad-restore-mobile-success-link">
+/* Restore the original always-visible case button on the home header. */
+@media(max-width:600px){
+  body .topbar .topnav>a.success-case-nav{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap!important;flex:0 0 auto!important;font-size:12px!important;line-height:1.25!important;padding:5px 7px!important;min-height:29px;}
+  body .topbar .topnav{gap:8px!important;}
+  body .topbar .topbar-inner{gap:6px!important;}
+  body .topbar .topnav>a.moodad-direct-contact-nav{font-size:12px!important;white-space:nowrap!important;}
+}
+@media(max-width:360px){
+  body .topbar .brand{font-size:20px!important;}
+  body .topbar .topnav{gap:5px!important;}
+  body .topbar .topnav>a.success-case-nav{font-size:11px!important;padding:4px 5px!important;}
+  body .topbar .topnav>a.moodad-direct-contact-nav{font-size:11px!important;padding-inline:2px!important;}
+  body .topbar .md-mega>.md-mega-trigger{font-size:11px!important;gap:5px!important;}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
