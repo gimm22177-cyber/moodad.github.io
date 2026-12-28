@@ -32,14 +32,14 @@
 .mood-cases--professional .case-lead .case-media{aspect-ratio:auto;min-height:330px}
 .mood-cases--professional .case-media{box-shadow:5px 5px 0 #68849821}
 .mood-cases--technical{--case-paper:#dfe5df;--case-ink:#243b39;--case-well:#d1dcd6;--case-edge:#496562;--case-accent:#cb8958}
-.mood-cases--technical .case-composition{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.mood-cases--technical .case-composition{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
 .mood-cases--technical .case-lead{grid-row:span 2;display:grid;grid-template-rows:1fr auto}
 .mood-cases--technical .case-lead .case-media{aspect-ratio:auto;min-height:330px}
 .mood-cases--technical .case-media{background-color:var(--case-well);background-image:linear-gradient(#4467630b 1px,transparent 1px),linear-gradient(90deg,#4467630b 1px,transparent 1px);background-size:24px 24px}
 .mood-cases--beauty{--case-paper:#e9dcd0;--case-ink:#4d322b;--case-well:#ded0c5;--case-edge:#9d7b73;--case-accent:#9d6d64}
 .mood-cases--beauty .case-composition{grid-template-columns:1.12fr .88fr;align-items:stretch}
 .mood-cases--beauty .case-comparison{grid-row:span 2;align-self:center}
-.mood-cases--beauty .case-pair .case-media{border-radius:48% 48% 0 0/24% 24% 0 0}
+.mood-cases--beauty .case-pair .case-media:not(:has(img)){border-radius:48% 48% 0 0/24% 24% 0 0}
 .mood-cases--beauty .case-shot:not(.case-pair .case-shot) .case-media{box-shadow:7px 8px 0 #9d7b731c}
 .mood-cases--education{--case-paper:#eaece3;--case-ink:#243e54;--case-well:#dfe5e7;--case-edge:#627f94;--case-accent:#719ebf}
 .mood-cases--education .case-composition{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}
@@ -55,7 +55,7 @@
 .mood-cases--fitness .case-lead{align-self:end}
 .mood-cases--fitness .case-lead .case-media{aspect-ratio:6/5}
 .mood-cases--fitness .case-comparison{border-left:4px solid var(--case-accent);padding-left:15px}
-.mood-cases--fitness .case-wide .case-media{aspect-ratio:4/1}
+.mood-cases--fitness .case-wide .case-media{aspect-ratio:3/1}
 /* Brand link finishing: a restrained diagonal sweep and tactile hover/focus response. */
 .studio .hero-cta,.studio .closing-actions a,.craft-pro .closing-action{position:relative;isolation:isolate;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background .28s,color .28s}
 .studio .hero-cta:after,.studio .closing-actions a:after,.craft-pro .closing-action:after{content:"";position:absolute;pointer-events:none;inset:-35% auto -35% -45%;width:22%;background:#ffffff35;transform:skewX(-22deg);transition:left .56s cubic-bezier(.2,.8,.2,1);z-index:-1}
