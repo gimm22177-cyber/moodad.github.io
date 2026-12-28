@@ -35,21 +35,21 @@ with sync_playwright() as p:
     assert panels.nth(i).is_visible() and tabs.nth(i).get_attribute('aria-selected')=='true'
     assert page.locator('[role=tabpanel]:visible').count()==1
     for img in panels.nth(i).locator('img').all():
-     img.scroll_into_view_if_needed();page.wait_for_function('(e)=>e.complete&&e.naturalWidth>0',arg=img.element_handle())
+     img.scroll_into_view_if_needed();page.wait_for_function('(e)=>e.complete&&e.naturalWidth>0',arg=img.element_handle());img.evaluate('(e)=>e.decode()')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(key,width,'tab overflow',i)
     if width in (390,1440) and i==1:page.locator('[data-tabs], [data-journey]').screenshot(path=str(shots/f'{key}-{width}-interaction.png'))
    tabs.first.click();tabs.first.focus();page.keyboard.press('ArrowRight')
    assert tabs.nth(1).get_attribute('aria-selected')=='true'
    tabs.first.click()
    for img in page.locator('main img:visible').all():
-    img.scroll_into_view_if_needed();page.wait_for_function('(e)=>e.complete&&e.naturalWidth>0',arg=img.element_handle())
+    img.scroll_into_view_if_needed();page.wait_for_function('(e)=>e.complete&&e.naturalWidth>0',arg=img.element_handle());img.evaluate('(e)=>e.decode()')
    for a in page.locator('main a[href^="/services/"],main a[href^="/industries/"]').all():
     h=a.get_attribute('href').split('#')[0]
     target=site/h.lstrip('/')
     if h.endswith('/'):target=target/'index.html'
     assert target.is_file(),(key,h)
    assert not errors,(key,width,errors)
-   page.evaluate('window.scrollTo(0,0)')
+   page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(120)
    if width in (390,1440):
     page.screenshot(path=str(shots/f'{key}-{width}-hero.png'))
     page.screenshot(path=str(shots/f'{key}-{width}-full.png'),full_page=True)
