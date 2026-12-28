@@ -47,6 +47,7 @@ with sync_playwright() as pw:
   if width in [390,1440]:
    page.screenshot(path=str(shots/f'hero-{width}.png'))
    page.screenshot(path=str(shots/f'full-{width}.png'),full_page=True)
+  assert page.locator('.piece-web .web-monitor>img').evaluate("(e)=>getComputedStyle(e).position")=='static'
   assert not errors,errors
   print('PASS',width,flush=True)
   page.close()
