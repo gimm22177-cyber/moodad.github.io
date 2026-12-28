@@ -1,0 +1,21 @@
+name: Mobile success link QA
+on:
+  push:
+    branches: ['test/mobile-success-visible-20261228']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: python qa-hotfix.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hotfix-shots
+          path: hotfix-shots/
