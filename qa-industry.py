@@ -50,6 +50,7 @@ with sync_playwright() as pw:
    b=panel.bounding_box();assert b['x']>=-1 and b['x']+b['width']<=width+1,(file,width,b)
    assert m.locator('.md-mega-link:visible').count()==8
    m.locator('button[data-category=industries]').click();assert m.locator('.md-industry-link:visible').count()==6
+   page.wait_for_function("Array.from(document.querySelectorAll('.md-visual-menu[open] .md-industry-link img')).every(i=>i.complete&&i.naturalWidth>0)")
    for link in m.locator('.md-industry-link').all():
     assert (site/link.get_attribute('href').lstrip('/')).is_file()
    if width in (390,1440) and file=='index.html':page.screenshot(path=str(shots/('menu-'+str(width)+'.png')))
