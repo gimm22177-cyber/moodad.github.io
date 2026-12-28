@@ -71,3 +71,16 @@
  .md-mega[open]>.md-mega-panel{animation:none!important}
  .md-mega *{transition:none!important}
 }
+/* The original master page has legacy !important navigation color rules.
+   Keep those on the header, never on the dark disclosure panel. */
+body .topbar .topnav .md-mega .md-mega-panel a{color:var(--md-paper)!important;background:none!important;font-style:normal!important;-webkit-text-stroke:0!important;text-shadow:none!important;white-space:normal!important;}
+body .topbar .topnav .md-mega .md-mega-panel .md-mega-overview{font-size:19px!important;font-weight:700!important;}
+body .topbar .topnav .md-mega .md-mega-panel .md-mega-link:hover,body .topbar .topnav .md-mega .md-mega-panel .md-mega-link[aria-current=page]{background:#ffffff09!important;color:#d8f4ed!important;}
+body .topbar .topnav .md-mega .md-mega-panel .md-mega-foot a{color:var(--md-muted)!important;font-weight:500!important;}
+body .topbar .topnav .md-mega .md-mega-panel .md-mega-foot a:last-child{color:var(--md-accent)!important;font-weight:650!important;}
+@media(max-width:600px){body .topbar .topnav .md-mega .md-mega-panel .md-mega-overview{font-size:16px!important;}}
+/* The success-page hero animates its action row, which creates a containing
+   block and clips the disclosure. Remove that containment only while open. */
+.top-bar .top-actions:has(.md-mega[open]){transform:none!important;filter:none!important;will-change:auto!important;}
+.top-shell:has(.md-mega[open]){overflow:visible!important;z-index:1000;}
+.top-bar .md-mega-panel{top:calc(100% - 20px);}
