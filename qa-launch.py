@@ -28,11 +28,11 @@ with sync_playwright() as p:
     if path=='/service-only.html':
      menus=page.locator('.ml-menu:visible')
      if not menus.count():page.evaluate('scrollTo(0,500)');page.wait_for_timeout(400)
-    menu=page.locator('.ml-menu:visible').first
+    menu=page.locator('.top-actions .ml-menu').first if path=='/service-only.html' else page.locator('.ml-menu:visible').first
     assert menu.count(), 'menu hidden'
     menu.locator('summary').click(timeout=4000)
     panel=menu.locator('.ml-panel')
-    assert panel.is_visible()
+    panel.wait_for(state='visible',timeout=3000)
     page.wait_for_timeout(120)
     def check_panel():
      b=panel.bounding_box();assert b and b['x']>=-1 and b['x']+b['width']<=width+1 and b['y']>=-1 and b['y']+b['height']<=901,('panel outside viewport',b)
@@ -50,7 +50,7 @@ with sync_playwright() as p:
      check_panel()
      if path=='/' and width in (390,1440):page.screenshot(path=str(shots/f'menu-{tab}-{width}.jpg'),quality=86)
     page.keyboard.press('Escape')
-    assert not panel.is_visible()
+    panel.wait_for(state='hidden',timeout=3000)
     if path=='/':
      assert page.locator('header a.success-case-nav').is_visible(),'home success link missing'
      assert page.locator('#marketing-directory .ml-directory-card').count()==14
@@ -91,7 +91,7 @@ with sync_playwright() as p:
      assert not errors,errors
     print('PASS',path,width,flush=True)
    except Exception as e:
-    fails.append([path,width,str(e)]);print('FAIL',path,width,str(e),flush=True)
+    fails.append([path,width,str(e)]);print('FAIL',path,width,str(e),traceback.format_exc(),flush=True)
     try:page.screenshot(path=str(shots/f'FAIL-{name}-{width}.jpg'),quality=75)
     except:pass
    finally:page.close()
