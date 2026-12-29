@@ -55,3 +55,18 @@ body .ml-directory-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px 
 /* A backdrop filter creates a containing block for fixed descendants; disable it only while the menu is open. */
 header:has(.ml-menu[open]),.moodad-scroll-mini-header:has(.ml-menu[open]){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
 body .ml-panel a.ml-tile[aria-current=page]{border-color:#4783a0!important;background:#eaf2f5!important}
+/* Top-layer navigation escapes any legacy animated stacking context. */
+.ml-panel[popover]{right:auto!important;bottom:auto!important;margin:0!important}
+.ml-panel[popover]:not(:popover-open){display:none!important}
+.top-shell:has(.ml-menu[open]),.moodad-scroll-mini-nav:has(.ml-menu[open]){z-index:2147481000!important;overflow:visible!important;isolation:isolate!important}
+body .ml-panel .ml-text strong{color:#1a303d!important;font-size:15px!important}
+body .ml-panel .ml-text small{color:#435962!important}
+@media(max-width:600px){body .ml-panel .ml-text strong{font-size:13px!important}}
+@media(max-width:365px){
+.site-header .header-inner{padding-inline:10px!important;gap:5px!important;width:100%!important}
+.site-header .brand{font-size:18px!important}
+.site-header .nav{gap:5px!important;font-size:11px!important}
+.site-header .nav>a[href="/service-only.html"]{font-size:11px!important}
+.site-header .nav .nav-cta{padding:4px 5px!important;font-size:10px!important}
+.site-header .nav .nav-cta span{display:none!important}
+}
